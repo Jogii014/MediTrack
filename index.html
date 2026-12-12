@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MediTrack – Medicine Inventory & Expiry Tracking</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="side" id="side">
+      <div class="brand"><span class="logo">+</span> MediTrack</div>
+      <nav aria-label="Main">
+        <button class="nav on" data-view="dashboard">Dashboard</button>
+        <button class="nav" data-view="inventory">Inventory</button>
+        <button class="nav" data-view="history">Stock history</button>
+      </nav>
+      <p class="side-note">
+        Data is saved in this browser. Connect the API from your brief for
+        shared, persistent storage.
+      </p>
+      <button
+        class="btn sm"
+        id="resetDemoBtn"
+        style="width: 100%; margin-top: 6px"
+      >
+        Reset demo data
+      </button>
+    </aside>
+
+    <div class="main">
+      <header class="top">
+        <button class="icon menu" id="menuBtn" aria-label="Toggle menu">
+          ☰
+        </button>
+        <h1 id="title">Dashboard</h1>
+        <div class="grow"></div>
+        <button class="btn primary" id="addBtn">Add medicine</button>
+        <div class="bell-wrap">
+          <button
+            class="icon"
+            id="bellBtn"
+            aria-label="Notifications"
+            aria-expanded="false"
+          >
+            🔔<span class="count" id="bellCount">0</span>
+          </button>
+          <div class="panel" id="panel" hidden></div>
+        </div>
+      </header>
+
+      <main id="view" tabindex="-1"></main>
+    </div>
+
+    <dialog id="medDlg">
+      <form id="medForm" method="dialog" novalidate>
+        <h2 id="medTitle">Add medicine</h2>
+        <div class="grid2">
+          <label>Medicine name<input name="name" required /></label>
+          <label>Generic name<input name="generic" /></label>
+          <label>Category<select name="category" id="catSel"></select></label>
+          <label>Batch number<input name="batch" required /></label>
+          <label
+            >Quantity<input name="qty" type="number" min="0" step="1" required
+          /></label>
+          <label
+            >Unit<select name="unit">
+              <option>strips</option>
+              <option>tablets</option>
+              <option>bottles</option>
+              <option>boxes</option>
+              <option>vials</option>
+            </select></label
+          >
+          <label
+            >Reorder level<input
+              name="reorder"
+              type="number"
+              min="0"
+              step="1"
+              required
+          /></label>
+          <label>Manufacturer<input name="maker" /></label>
+          <label>Manufacturing date<input name="mfg" type="date" /></label>
+          <label>Expiry date<input name="expiry" type="date" required /></label>
+          <label class="span">Storage location<input name="location" /></label>
+          <label class="span"
+            >Notes<textarea name="notes" rows="2"></textarea>
+          </label>
+        </div>
+        <p class="err" id="medErr" role="alert"></p>
+        <div class="actions">
+          <button type="button" class="btn" data-close>Cancel</button
+          ><button class="btn primary" id="medSave">Save medicine</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="stockDlg">
+      <form id="stockForm" method="dialog" novalidate>
+        <h2 id="stockTitle">Update stock</h2>
+        <div class="grid2">
+          <label
+            >Action<select name="type" id="stType">
+              <option value="in">Stock in</option>
+              <option value="out">Stock out</option>
+            </select></label
+          >
+          <label
+            >Quantity<input name="qty" type="number" min="1" step="1" required
+          /></label>
+          <label class="span"
+            >Reason<select name="reason" id="stReason"></select
+          ></label>
+        </div>
+        <p class="hint">
+          Only “Dispensed” stock-outs are used to estimate daily usage.
+        </p>
+        <p class="err" id="stErr" role="alert"></p>
+        <div class="actions">
+          <button type="button" class="btn" data-close>Cancel</button
+          ><button class="btn primary">Record</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="delDlg">
+      <form method="dialog">
+        <h2>Delete this medicine?</h2>
+        <p id="delText"></p>
+        <div class="actions">
+          <button type="button" class="btn" data-close>Keep it</button
+          ><button class="btn danger" value="del">Delete medicine</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
